@@ -1,0 +1,274 @@
+<!-- Navbar -->
+<nav class="navbar">
+  <a class="navbar-brand" (click)="volverAlPrincipal()" style="cursor:pointer">
+    <div class="navbar-logo">₴</div>
+    <div class="navbar-title">
+      <span>BANCO</span>
+      <span>ARBOLEDA</span>
+    </div>
+  </a>
+  <div class="navbar-user" *ngIf="usuario">
+    <div class="navbar-user-info">
+      <span>{{ usuario.nombre }}</span>
+      <span>DNI: {{ usuario.dni }}</span>
+    </div>
+    <div class="navbar-avatar">👤</div>
+    <button class="btn-logout" (click)="logout()">Salir</button>
+  </div>
+</nav>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a (click)="volverAlPrincipal()" style="cursor:pointer">Inicio</a> ›
+  <a (click)="volverAlPrincipal()" style="cursor:pointer">Panel Principal</a> ›
+  <span class="current">Transferencia entre mis cuentas</span>
+</div>
+
+<!-- ── PANTALLA DE ÉXITO ── -->
+<div class="exito-container fade-in" *ngIf="transferenciExitosa">
+  <div class="exito-card">
+    <div class="exito-icono">✅</div>
+    <h2>¡Transferencia Exitosa!</h2>
+    <p>Tu transferencia fue procesada correctamente.</p>
+    <div class="exito-detalle">
+      <div class="detalle-fila">
+        <span>Cuenta Origen:</span>
+        <strong>{{ form.get('cuentaOrigen')?.value }}</strong>
+      </div>
+      <div class="detalle-fila">
+        <span>Cuenta Destino:</span>
+        <strong>{{ form.get('cuentaDestino')?.value }}</strong>
+      </div>
+      <div class="detalle-fila">
+        <span>Monto Transferido:</span>
+        <strong class="monto-destacado">S/ {{ formatearSaldo(+form.get('monto')?.value) }}</strong>
+      </div>
+    </div>
+    <div class="exito-acciones">
+      <button class="btn-secondary" (click)="nuevaTransferencia()">Nueva Transferencia</button>
+      <button class="btn-primary" (click)="volverAlPrincipal()">Volver al Inicio</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── FORMULARIO ── -->
+<div class="transferencia-layout" *ngIf="!transferenciExitosa">
+
+  <!-- Columna principal: formulario -->
+  <div class="form-columna">
+    <div class="form-card fade-in">
+
+      <!-- Encabezado -->
+      <div class="form-encabezado">
+        <div class="form-encabezado-icono">💸</div>
+        <div>
+          <h2>Transferencia entre mis cuentas</h2>
+          <p>Complete los datos para realizar su transferencia de forma segura</p>
+        </div>
+      </div>
+
+      <!-- Pasos -->
+      <div class="pasos">
+        <div class="paso paso--activo">
+          <div class="paso-num">1</div>
+          <span>Datos</span>
+        </div>
+        <div class="paso-linea"></div>
+        <div class="paso">
+          <div class="paso-num">2</div>
+          <span>Confirmación</span>
+        </div>
+        <div class="paso-linea"></div>
+        <div class="paso">
+          <div class="paso-num">3</div>
+          <span>Comprobante</span>
+        </div>
+      </div>
+
+      <hr class="divisor">
+
+      <!-- Alerta de error general -->
+      <div class="alerta-error" *ngIf="mensajeError">
+        <span>⚠</span> {{ mensajeError }}
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Cuenta Origen -->
+        <div class="campo-grupo">
+          <label for="cuentaOrigen">Cuenta Origen <span class="obligatorio">*</span></label>
+          <div class="select-wrapper" [class.campo-invalido]="campoInvalido('cuentaOrigen')">
+            <span class="select-icono">💳</span>
+            <select id="cuentaOrigen" formControlName="cuentaOrigen">
+              <option value="">— Seleccione cuenta origen —</option>
+              <option *ngFor="let c of usuario?.cuentas" [value]="c.numero">
+                {{ c.tipo }} N° {{ c.numero }} | Saldo: S/ {{ formatearSaldo(c.saldo) }}
+              </option>
+            </select>
+          </div>
+          <span class="text-error" *ngIf="campoInvalido('cuentaOrigen')">
+            {{ getMensajeErrorCampo('cuentaOrigen') }}
+          </span>
+          <!-- Saldo disponible dinámico -->
+          <div class="saldo-info" *ngIf="getCuentaOrigen()">
+            💰 Saldo disponible: <strong>S/ {{ formatearSaldo(getSaldoDisponible()) }}</strong>
+          </div>
+        </div>
+
+        <!-- Cuenta Destino -->
+        <div class="campo-grupo">
+          <label for="cuentaDestino">Cuenta Destino <span class="obligatorio">*</span></label>
+          <div class="select-wrapper" [class.campo-invalido]="campoInvalido('cuentaDestino') || cuentasIguales()">
+            <span class="select-icono">🏦</span>
+            <select id="cuentaDestino" formControlName="cuentaDestino">
+              <option value="">— Seleccione cuenta destino —</option>
+              <option *ngFor="let c of usuario?.cuentas" [value]="c.numero">
+                {{ c.tipo }} N° {{ c.numero }}
+              </option>
+            </select>
+          </div>
+          <span class="text-error" *ngIf="campoInvalido('cuentaDestino') && !cuentasIguales()">
+            {{ getMensajeErrorCampo('cuentaDestino') }}
+          </span>
+          <span class="text-error" *ngIf="cuentasIguales()">
+            La cuenta destino debe ser diferente a la cuenta origen.
+          </span>
+        </div>
+
+        <!-- Fila: Monto + Clave -->
+        <div class="campos-dobles">
+
+          <!-- Monto -->
+          <div class="campo-grupo">
+            <label for="monto">Monto Soles a Transferir <span class="obligatorio">*</span></label>
+            <div class="input-wrapper" [class.campo-invalido]="campoInvalido('monto') || montoExcedeSaldo()">
+              <span class="prefijo-soles">S/</span>
+              <input
+                id="monto"
+                type="number"
+                formControlName="monto"
+                placeholder="0.00"
+                step="0.01"
+                min="1">
+            </div>
+            <span class="text-error" *ngIf="campoInvalido('monto') && !montoExcedeSaldo()">
+              {{ getMensajeErrorCampo('monto') }}
+            </span>
+            <span class="text-error" *ngIf="montoExcedeSaldo()">
+              El monto supera el saldo disponible (S/ {{ formatearSaldo(getSaldoDisponible()) }}).
+            </span>
+          </div>
+
+          <!-- Clave Web -->
+          <div class="campo-grupo">
+            <label for="claveWeb">Clave Web Secreta <span class="obligatorio">*</span></label>
+            <div class="input-wrapper" [class.campo-invalido]="campoInvalido('claveWeb')">
+              <span class="input-icono">🔒</span>
+              <input
+                id="claveWeb"
+                [type]="mostrarClave ? 'text' : 'password'"
+                formControlName="claveWeb"
+                placeholder="••••••"
+                maxlength="12"
+                autocomplete="off">
+              <button type="button" class="btn-ojo" (click)="toggleClave()" tabindex="-1">
+                {{ mostrarClave ? '🙈' : '👁' }}
+              </button>
+            </div>
+            <span class="text-error" *ngIf="campoInvalido('claveWeb')">
+              {{ getMensajeErrorCampo('claveWeb') }}
+            </span>
+            <span class="hint-clave" *ngIf="!campoInvalido('claveWeb')">
+              Ingrese su clave de 6 a 12 dígitos numéricos
+            </span>
+          </div>
+
+        </div>
+
+        <!-- Aviso de seguridad -->
+        <div class="aviso-seguridad">
+          <span>⚠</span>
+          <div>
+            <strong>Aviso de seguridad:</strong> Banco Arboleda nunca le pedirá su clave completa
+            por teléfono o correo electrónico.
+          </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="botones-accion">
+          <button type="button" class="btn-secondary" (click)="volverAlPrincipal()">
+            ← Cancelar
+          </button>
+          <button type="submit" class="btn-primary" [disabled]="cargando">
+            <span *ngIf="!cargando">Aceptar →</span>
+            <span *ngIf="cargando">⏳ Procesando...</span>
+          </button>
+        </div>
+
+        <p class="nota-obligatorios">* Campos obligatorios</p>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Columna lateral: información -->
+  <div class="info-columna">
+
+    <!-- Límites -->
+    <div class="info-card">
+      <div class="info-card-header info-card-header--amarillo">⚡ Límites Diarios</div>
+      <div class="info-fila">
+        <span>Máx. por operación</span>
+        <strong>S/ 5,000</strong>
+      </div>
+      <hr>
+      <div class="info-fila">
+        <span>Máx. diario</span>
+        <strong>S/ 10,000</strong>
+      </div>
+      <hr>
+      <div class="info-fila">
+        <span>Transferido hoy</span>
+        <strong class="text-rojo">S/ 0.00</strong>
+      </div>
+      <hr>
+      <div class="info-fila">
+        <span>Disponible hoy</span>
+        <strong class="text-verde">S/ 10,000</strong>
+      </div>
+    </div>
+
+    <!-- Horario -->
+    <div class="info-card info-card--verde">
+      <div class="info-card-header info-card-header--verde">🕐 Horario de Atención</div>
+      <div class="info-fila">
+        <span>Lunes a Viernes</span>
+        <strong>8am – 10pm</strong>
+      </div>
+      <hr>
+      <div class="info-fila">
+        <span>Sábados</span>
+        <strong>8am – 6pm</strong>
+      </div>
+      <hr>
+      <div class="info-fila">
+        <span>Domingos</span>
+        <strong>9am – 2pm</strong>
+      </div>
+      <div class="gratuito">Sin costo adicional</div>
+    </div>
+
+    <!-- Demo hint -->
+    <div class="info-card info-card--hint">
+      <p>💡 <strong>Demo:</strong> La clave web secreta es <code>123456</code></p>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="pie-pagina">
+  <span>🔒 Sesión segura activa</span>
+  <span>Atención al cliente: 0800-27656</span>
+</footer>

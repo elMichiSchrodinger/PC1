@@ -1,0 +1,102 @@
+<div class="login-page">
+
+  <!-- Panel izquierdo decorativo -->
+  <div class="panel-izquierdo">
+    <div class="panel-contenido">
+      <div class="logo-grande">₴</div>
+      <h1 class="banco-nombre">BANCO</h1>
+      <h2 class="banco-subtitulo">ARBOLEDA</h2>
+      <div class="separador"></div>
+      <p class="banco-slogan">Tu banco de confianza</p>
+    </div>
+    <div class="circulo circulo-1"></div>
+    <div class="circulo circulo-2"></div>
+    <div class="circulo circulo-3"></div>
+  </div>
+
+  <!-- Panel derecho: formulario -->
+  <div class="panel-derecho">
+    <div class="form-card fade-in">
+
+      <div class="form-header">
+        <h2>Iniciar Sesión</h2>
+        <p>Ingresa tus credenciales para acceder</p>
+      </div>
+
+      <!-- Alerta de error de credenciales -->
+      <div class="alerta-error" *ngIf="mensajeError">
+        <span>⚠</span> {{ mensajeError }}
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Campo: Usuario -->
+        <div class="campo-grupo">
+          <label for="usuario">Usuario</label>
+          <div class="input-wrapper">
+            <span class="input-icono">👤</span>
+            <input
+              id="usuario"
+              type="text"
+              formControlName="usuario"
+              placeholder="Ingresa tu usuario"
+              [class.campo-invalido]="campoInvalido('usuario')"
+              autocomplete="username">
+          </div>
+          <span class="text-error" *ngIf="campoInvalido('usuario')">
+            {{ getMensajeError('usuario') }}
+          </span>
+        </div>
+
+        <!-- Campo: Contraseña -->
+        <div class="campo-grupo">
+          <label for="contrasena">Contraseña</label>
+          <div class="input-wrapper">
+            <span class="input-icono">🔒</span>
+            <input
+              id="contrasena"
+              [type]="mostrarContrasena ? 'text' : 'password'"
+              formControlName="contrasena"
+              placeholder="Ingresa tu contraseña"
+              [class.campo-invalido]="campoInvalido('contrasena')"
+              autocomplete="current-password">
+            <button type="button" class="btn-ojo" (click)="toggleContrasena()" tabindex="-1">
+              {{ mostrarContrasena ? '🙈' : '👁' }}
+            </button>
+          </div>
+          <span class="text-error" *ngIf="campoInvalido('contrasena')">
+            {{ getMensajeError('contrasena') }}
+          </span>
+        </div>
+
+        <!-- Enlace olvidé contraseña -->
+        <div class="olvide-link">
+          <a href="#">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <!-- Botón ingresar -->
+        <button type="submit" class="btn-primary" [disabled]="cargando">
+          <span *ngIf="!cargando">INGRESAR</span>
+          <span *ngIf="cargando" class="spinner">⏳ Verificando...</span>
+        </button>
+
+      </form>
+
+      <!-- Nota de seguridad -->
+      <div class="nota-seguridad">
+        <span>🔒</span> Conexión segura SSL/TLS 256-bit
+      </div>
+
+      <!-- Credenciales de demo -->
+      <div class="demo-hint">
+        <strong>Demo:</strong> usuario <code>cliente01</code> / contraseña <code>clave123</code>
+      </div>
+
+    </div>
+
+    <footer class="login-footer">
+      © 2026 Banco Arboleda — Todos los derechos reservados
+    </footer>
+  </div>
+
+</div>

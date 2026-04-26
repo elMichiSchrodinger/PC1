@@ -1,0 +1,264 @@
+.principal-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px;
+}
+
+/* ── Banner ── */
+.banner-bienvenida {
+  background: linear-gradient(135deg, #1a5f3a 0%, #2d7a4f 60%, #065f46 100%);
+  border-radius: 16px;
+  padding: 32px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-bienvenida::after {
+  content: '';
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 200px;
+  height: 200px;
+  background: rgba(74, 222, 128, 0.08);
+  border-radius: 50%;
+}
+
+.banner-texto h2 {
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.banner-texto p {
+  color: #a7f3d0;
+  font-size: 15px;
+}
+
+.banner-saldo {
+  text-align: right;
+}
+
+.saldo-label {
+  display: block;
+  color: #a7f3d0;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.saldo-valor {
+  display: block;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* ── Sección título ── */
+.seccion-titulo {
+  margin-bottom: 20px;
+}
+
+.seccion-titulo h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a202c;
+  margin-bottom: 6px;
+}
+
+.titulo-linea {
+  width: 48px;
+  height: 3px;
+  background: #1a5f3a;
+  border-radius: 2px;
+}
+
+/* ── Tarjetas ── */
+.tarjetas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.tarjeta {
+  background: #fff;
+  border-radius: 16px;
+  border: 1.5px solid #e2e8f0;
+  padding: 32px 28px 24px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta:focus {
+  outline: 3px solid #1a5f3a;
+  outline-offset: 2px;
+}
+
+.tarjeta--destacada {
+  border-color: #1a5f3a;
+  border-width: 2px;
+}
+
+.tarjeta-acento {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-radius: 16px 16px 0 0;
+}
+
+.tarjeta-acento--verde   { background: #1a5f3a; }
+.tarjeta-acento--azul    { background: #2563eb; }
+.tarjeta-acento--amarillo { background: #f59e0b; }
+
+.badge-popular {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #1a5f3a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.tarjeta-icono {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin-top: 8px;
+}
+
+.tarjeta-icono--verde   { background: #f0fff4; }
+.tarjeta-icono--azul    { background: #eff6ff; }
+.tarjeta-icono--amarillo { background: #fffbeb; }
+
+.tarjeta h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a202c;
+}
+
+.tarjeta p {
+  font-size: 13px;
+  color: #718096;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.tarjeta-accion {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+  transition: opacity 0.2s;
+}
+
+.tarjeta-accion--verde    { background: rgba(26,95,58,0.08);  color: #1a5f3a; }
+.tarjeta-accion--azul     { background: rgba(37,99,235,0.08); color: #2563eb; }
+.tarjeta-accion--destacada { background: #1a5f3a; color: #fff; }
+
+.tarjeta:hover .tarjeta-accion--destacada { opacity: 0.9; }
+
+/* ── Resumen cuentas ── */
+.cuentas-resumen {
+  background: #fff;
+  border-radius: 16px;
+  border: 1.5px solid #e2e8f0;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+
+.seccion-titulo-sm {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a202c;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f4f8;
+}
+
+.cuentas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cuenta-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: #f8fafb;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.cuenta-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cuenta-tipo {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.cuenta-numero {
+  font-size: 12px;
+  color: #718096;
+}
+
+.cuenta-saldo {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a5f3a;
+}
+
+/* ── Footer ── */
+.pie-pagina {
+  background: #1a202c;
+  color: #4a5568;
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 32px;
+  font-size: 12px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .tarjetas-grid { grid-template-columns: 1fr; }
+  .banner-bienvenida { flex-direction: column; gap: 16px; text-align: center; }
+  .banner-saldo { text-align: center; }
+}

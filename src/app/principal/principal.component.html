@@ -1,0 +1,105 @@
+<!-- Navbar -->
+<nav class="navbar">
+  <a class="navbar-brand">
+    <div class="navbar-logo">₴</div>
+    <div class="navbar-title">
+      <span>BANCO</span>
+      <span>ARBOLEDA</span>
+    </div>
+  </a>
+  <div class="navbar-user" *ngIf="usuario">
+    <div class="navbar-user-info">
+      <span>{{ usuario.nombre }}</span>
+      <span>DNI: {{ usuario.dni }}</span>
+    </div>
+    <div class="navbar-avatar">👤</div>
+    <button class="btn-logout" (click)="logout()">Salir</button>
+  </div>
+</nav>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <span>Inicio</span> › <span class="current">Panel Principal</span>
+</div>
+
+<!-- Contenido -->
+<div class="principal-container">
+
+  <!-- Banner de bienvenida -->
+  <div class="banner-bienvenida fade-in">
+    <div class="banner-texto">
+      <h2>¡Bienvenido, {{ primerNombre }}!</h2>
+      <p>¿Qué operación deseas realizar hoy?</p>
+    </div>
+    <div class="banner-saldo">
+      <span class="saldo-label">Saldo total en cuentas</span>
+      <span class="saldo-valor">S/ {{ formatearSaldo(saldoTotal) }}</span>
+    </div>
+  </div>
+
+  <!-- Título sección -->
+  <div class="seccion-titulo">
+    <h3>Operaciones Disponibles</h3>
+    <div class="titulo-linea"></div>
+  </div>
+
+  <!-- Tarjetas de operaciones -->
+  <div class="tarjetas-grid fade-in">
+
+    <!-- Recarga Celular -->
+    <div class="tarjeta" (click)="irA('/principal')" role="button" tabindex="0">
+      <div class="tarjeta-acento tarjeta-acento--verde"></div>
+      <div class="tarjeta-icono tarjeta-icono--verde">📱</div>
+      <h4>Recarga Celular</h4>
+      <p>Recarga cualquier línea móvil al instante desde tu cuenta</p>
+      <div class="tarjeta-accion tarjeta-accion--verde">
+        Recargar ahora <span>→</span>
+      </div>
+    </div>
+
+    <!-- Pago de Servicio -->
+    <div class="tarjeta" (click)="irA('/principal')" role="button" tabindex="0">
+      <div class="tarjeta-acento tarjeta-acento--azul"></div>
+      <div class="tarjeta-icono tarjeta-icono--azul">🧾</div>
+      <h4>Pago de Servicio</h4>
+      <p>Paga tus recibos de luz, agua, gas, teléfono y más servicios</p>
+      <div class="tarjeta-accion tarjeta-accion--azul">
+        Pagar servicio <span>→</span>
+      </div>
+    </div>
+
+    <!-- Transferencia entre mis cuentas (DESTACADA) -->
+    <div class="tarjeta tarjeta--destacada" (click)="irA('/transferencia')" role="button" tabindex="0">
+      <div class="badge-popular">⭐ MÁS USADA</div>
+      <div class="tarjeta-acento tarjeta-acento--amarillo"></div>
+      <div class="tarjeta-icono tarjeta-icono--amarillo">💸</div>
+      <h4>Transferencia entre mis cuentas</h4>
+      <p>Mueve dinero entre tus cuentas de forma rápida y segura</p>
+      <div class="tarjeta-accion tarjeta-accion--destacada">
+        Transferir ahora <span>→</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Resumen de cuentas -->
+  <div class="cuentas-resumen fade-in" *ngIf="usuario">
+    <h3 class="seccion-titulo-sm">Mis Cuentas</h3>
+    <div class="cuentas-lista">
+      <div class="cuenta-item" *ngFor="let cuenta of usuario.cuentas">
+        <div class="cuenta-info">
+          <span class="cuenta-tipo">{{ cuenta.tipo }}</span>
+          <span class="cuenta-numero">N° {{ cuenta.numero }}</span>
+        </div>
+        <span class="cuenta-saldo">S/ {{ formatearSaldo(cuenta.saldo) }}</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="pie-pagina">
+  <span>🔒 Sesión segura activa</span>
+  <span>Atención al cliente: 0800-27656</span>
+</footer>
